@@ -83,13 +83,19 @@ nav span,em{color:#ffffffd9}
 .spark{position:absolute;top:12px;left:0;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 8px 4px #fff,0 0 22px 10px #ff2a3d,0 0 34px 16px #a46bff99;animation:run 2.8s cubic-bezier(.5,0,.5,1) infinite alternate}
 @keyframes braid{to{transform:translateX(-80px)}}
 @keyframes run{from{left:8%;transform:scale(.7)}50%{transform:scale(1.25)}to{left:calc(92% - 12px);transform:scale(.7)}}
+/* steam */
+.tiles s{transition:transform 1.5s ease-in,opacity 1.5s ease-in,border-radius .4s}
+.gone .tiles s{transform:translate(var(--x),var(--y)) scale(1.7);opacity:0;border-radius:50%}
+.tiles{transition:opacity .2s 2.4s}.gone .tiles{transition:none}
+.full{transition:opacity .5s 2s,filter .5s 2s,transform .5s 2s}
+.gone .full{opacity:0;filter:blur(10px);transform:translateY(-14px);transition:opacity .6s,filter .6s,transform .6s}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <main>
 <header>
-<div class="logo" role="img" aria-label="GoodManルト"><div class="halo"></div><div class="ring"></div><div class="tiles"></div><img class="full" src="cat.jpg" width="736" height="736" alt=""></div>
+<div class="logo" role="img" aria-label="GoodManルト"><div class="tiles"></div><img class="full" src="cat.jpg" width="736" height="736" alt=""></div>
 <h1><span class="sr">GoodManルト</span><span aria-hidden="true" style="display:contents"><i class="row" style="font-style:normal"><span style="--n:0">G</span><span style="--n:1">o</span><span style="--n:2">o</span><span style="--n:3">d</span><span style="--n:4">M</span><span style="--n:5">a</span><span style="--n:6">n</span></i><i class="row" style="font-style:normal"><span style="--n:7">ル</span><span style="--n:8">ト</span></i></span></h1>
 </header>
 <div class="sea" aria-hidden="true"><svg viewBox="0 0 800 36" fill="none" stroke-linecap="round">
@@ -119,13 +125,13 @@ var dx=x-3.5,dy=y-3.5;if(dx*dx+dy*dy>17)continue;
 var t=document.createElement("s");
 t.style.left=x*12.5+"%";t.style.top=y*12.5+"%";
 t.style.backgroundPosition=(x/(N-1)*100)+"% "+(y/(N-1)*100)+"%";
-t.style.setProperty("--x",(dx*90+(Math.random()-.5)*120)+"%");
-t.style.setProperty("--y",(dy*90+(Math.random()-.5)*120)+"%");
+t.style.setProperty("--x",(dx*20+(Math.random()-.5)*220)+"%");
+t.style.setProperty("--y",(-220-Math.random()*420)+"%");
 t.style.setProperty("--r",(Math.random()*360-180)+"deg");
-t.style.transitionDelay=(Math.random()*.3)+"s";
+t.style.transitionDelay=(y*.08+Math.random()*.3)+"s";
 box.appendChild(t);
 }
-if(!calm)setInterval(function(){logo.classList.add("gone");setTimeout(function(){logo.classList.remove("gone")},1500)},6000);
+if(!calm)setInterval(function(){logo.classList.add("gone");setTimeout(function(){logo.classList.remove("gone")},2600)},8000);
 
 /* background: drifting ルト that keep changing colour */
 var c=document.getElementById("bg"),g=c.getContext("2d"),W,H,p=[],last=0;

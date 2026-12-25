@@ -60,7 +60,6 @@ h1 span{animation:flick 3s 1s infinite}
 
 /* cinematic layer */
 :root{--a:#ff2a3d;--b:#8b4dff}
-body{transition:--a 1.2s}
 @property --a{syntax:"<color>";inherits:true;initial-value:#ff2a3d}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 body.vio{--a:#a46bff;--b:#ff2a3d}
@@ -93,10 +92,23 @@ h1.gl{animation:gl .35s steps(2)}
 @keyframes drift{to{transform:translate(5%,4%)}}
 @keyframes gl{25%{transform:translate(-4px,1px)}50%{transform:translate(4px,-1px)}75%{transform:translate(-2px,0)}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
+/* light: only transform and opacity animate */
+#bg,.big,.row:before,.hero .scan{animation:none}
+#bg{inset:0}
+.row:before,.hero .scan{display:none}
+.row{backdrop-filter:none;background:#151519}
+.frame{position:relative;overflow:hidden;background:#000;animation:tilt 8s ease-in-out infinite;box-shadow:0 14px 40px #0009;will-change:transform}
+.frame:before{content:"";position:absolute;inset:-30%;background:conic-gradient(var(--a),transparent 25%,var(--b) 50%,transparent 75%,var(--a));animation:turn 5s linear infinite}
+.frame .hero{position:relative}
+.frame .hero img{animation:none}
+.eye{mix-blend-mode:normal}
+h1,.kana{text-shadow:0 2px 12px #000a}
+.kana,h1 span{animation:none}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes tilt{50%{transform:translateY(-8px)}}
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas>
 <div id="bg" aria-hidden="true"></div><div class="big" aria-hidden="true">ルト</div>
 <div id="intro" aria-hidden="true"><div></div><b>GoodManルト</b></div>
 <main>
@@ -116,13 +128,6 @@ h1.gl{animation:gl .35s steps(2)}
 var b=document.getElementById("c");
 b.onclick=function(){function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("u"));var s=getSelection();s.removeAllRanges();s.addRange(r)}
 try{navigator.clipboard.writeText("userxv2").then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)},sel)}catch(e){sel()}};
-(function(){
-if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var c=document.getElementById("fx"),x=c.getContext("2d"),w,h,p=[];
-function size(){w=c.width=innerWidth;h=c.height=innerHeight}size();addEventListener("resize",size);
-for(var i=0;i<45;i++)p.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.6,v:Math.random()*.6+.25,c:Math.random()<.5?"#ff6a13":"#a46bff"});
-(function f(){x.clearRect(0,0,w,h);p.forEach(function(o){o.y-=o.v;o.x+=Math.sin(o.y/40)*.3;if(o.y<-5){o.y=h+5;o.x=Math.random()*w}x.globalAlpha=.7;x.fillStyle=o.c;x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fill()});requestAnimationFrame(f)})();
-})();
 </script>
 <script>
 (function(){

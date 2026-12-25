@@ -57,13 +57,51 @@ h1 span{animation:flick 3s 1s infinite}
 @keyframes shine{0%,55%{left:-60%}100%{left:140%}}
 @keyframes nudge{50%{transform:translate(3px,-3px)}}
 @media (prefers-reduced-motion:reduce){*,*:before{animation:none!important}#fx{display:none}}
+
+/* cinematic layer */
+:root{--a:#ff2a3d;--b:#8b4dff}
+body{transition:--a 1.2s}
+@property --a{syntax:"<color>";inherits:true;initial-value:#ff2a3d}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+body.vio{--a:#a46bff;--b:#ff2a3d}
+#bg{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 25% 20%,color-mix(in srgb,var(--a) 34%,transparent),transparent),radial-gradient(45% 35% at 80% 75%,color-mix(in srgb,var(--b) 30%,transparent),transparent);animation:drift 12s ease-in-out infinite alternate}
+.big{position:fixed;z-index:0;top:8%;left:-4%;font:900 62vw/.95 "Noto Sans JP",sans-serif;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--a) 28%,transparent);writing-mode:vertical-rl;pointer-events:none;animation:drift 16s ease-in-out infinite alternate-reverse}
+.stage{perspective:900px}
+.frame{padding:3px;border-radius:31px;background:conic-gradient(from var(--ang),var(--a),transparent 25%,var(--b) 50%,transparent 75%,var(--a));animation:spin 4s linear infinite,tilt 8s ease-in-out infinite;box-shadow:0 20px 70px color-mix(in srgb,var(--a) 40%,transparent)}
+.frame .hero{border:0;animation:none;box-shadow:none;background:#000}
+.frame .hero img{animation:breathe 9s ease-in-out infinite}
+.hero .scan{position:absolute;left:0;right:0;height:28%;top:-30%;background:linear-gradient(transparent,#ffffff1f,transparent);animation:scan 5s linear infinite;pointer-events:none}
+.eye.red,.eye.vio{width:24%}
+.kana{color:var(--a)}
+h1 span,.ico svg,.go{color:var(--a);fill:var(--a)}
+.ico{background:color-mix(in srgb,var(--a) 16%,transparent)}
+button{background:var(--a);color:#fff}
+.row{background:#15151acc;backdrop-filter:blur(12px)}
+a.row:hover,a.row:active{border-color:var(--a)}
+h1{text-shadow:0 0 22px color-mix(in srgb,var(--a) 60%,transparent)}
+h1.gl{animation:gl .35s steps(2)}
+#intro{position:fixed;inset:0;z-index:9;background:#000;overflow:hidden;animation:out .6s 2.6s forwards;pointer-events:none}
+#intro div{position:absolute;inset:0;margin:auto;width:min(100vw,520px);aspect-ratio:1;background:url(cat.jpg) center/cover;animation:dive 2.6s cubic-bezier(.6,0,.3,1) forwards;clip-path:inset(50% 0)}
+#intro b{position:absolute;left:0;right:0;bottom:14%;text-align:center;font:900 30px "Unbounded",sans-serif;letter-spacing:.06em;animation:rise .7s 1.4s both}
+@keyframes dive{0%{clip-path:inset(50% 0);transform:scale(2.1) translate(12%,-5%)}30%{clip-path:inset(30% 0);transform:scale(2.1) translate(12%,-5%)}55%{clip-path:inset(30% 0);transform:scale(2.1) translate(-13%,6%)}100%{clip-path:inset(0);transform:scale(1)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes spin{to{--ang:360deg}}
+@keyframes tilt{0%,100%{transform:rotateY(-7deg) rotateX(4deg)}50%{transform:rotateY(7deg) rotateX(-3deg) translateY(-8px)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes scan{to{top:105%}}
+@keyframes drift{to{transform:translate(5%,4%)}}
+@keyframes gl{25%{transform:translate(-4px,1px)}50%{transform:translate(4px,-1px)}75%{transform:translate(-2px,0)}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="bg" aria-hidden="true"></div><div class="big" aria-hidden="true">ルト</div>
+<div id="intro" aria-hidden="true"><div></div><b>GoodManルト</b></div>
 <main>
 <header>
-<div class="hero"><img src="cat.jpg" width="736" height="736" alt="GoodManルト"><i class="eye red"></i><i class="eye vio"></i><div class="kana" aria-hidden="true">ルト</div><h1>GoodMan<span>ルト</span></h1></div>
+<div class="stage"><div class="frame"><div class="hero"><img src="cat.jpg" width="736" height="736" alt="GoodManルト"><i class="eye red"></i><i class="eye vio"></i><div class="kana" aria-hidden="true">ルト</div><i class="scan"></i><h1>GoodMan<span>ルト</span></h1></div></div></div>
 <ul class="tag"><li>Code</li><li>Music</li><li>Discord</li></ul>
 </header>
 <nav class="links">
@@ -84,6 +122,13 @@ var c=document.getElementById("fx"),x=c.getContext("2d"),w,h,p=[];
 function size(){w=c.width=innerWidth;h=c.height=innerHeight}size();addEventListener("resize",size);
 for(var i=0;i<45;i++)p.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.6,v:Math.random()*.6+.25,c:Math.random()<.5?"#ff6a13":"#a46bff"});
 (function f(){x.clearRect(0,0,w,h);p.forEach(function(o){o.y-=o.v;o.x+=Math.sin(o.y/40)*.3;if(o.y<-5){o.y=h+5;o.x=Math.random()*w}x.globalAlpha=.7;x.fillStyle=o.c;x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fill()});requestAnimationFrame(f)})();
+})();
+</script>
+<script>
+(function(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var h=document.querySelector("h1");
+setInterval(function(){document.body.classList.toggle("vio");h.classList.add("gl");setTimeout(function(){h.classList.remove("gl")},400)},4000);
 })();
 </script>
 </body>

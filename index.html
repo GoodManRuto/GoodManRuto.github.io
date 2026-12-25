@@ -106,14 +106,41 @@ h1,.kana{text-shadow:0 2px 12px #000a}
 .kana,h1 span{animation:none}
 @keyframes turn{to{transform:rotate(360deg)}}
 @keyframes tilt{50%{transform:translateY(-8px)}}
+
+/* extra effects: transform and opacity only */
+#sparks,#slash{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+#sparks i{position:absolute;bottom:-12px;width:5px;height:5px;border-radius:50%;background:#ff3b46;box-shadow:0 0 8px 2px #ff3b4688;animation:ember var(--d) var(--w) linear infinite}
+#sparks i:nth-child(even){background:#a46bff;box-shadow:0 0 8px 2px #a46bff88}
+#slash i{position:absolute;top:18%;left:0;width:60%;height:2px;background:linear-gradient(90deg,transparent,#fff,var(--a),transparent);opacity:0;animation:slash 6s ease-in infinite}
+#slash i+i{top:68%;animation-delay:3s}
+.wave{position:absolute;width:18%;aspect-ratio:1;border-radius:50%;border:2px solid;transform:translate(-50%,-50%);opacity:0;animation:wave 2.6s ease-out infinite;pointer-events:none}
+.wave.w1{left:37.4%;top:59.4%;color:#ff2a3d}.wave.w2{left:68.8%;top:36.4%;color:#a46bff;animation-delay:1.3s}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash 8s linear infinite;pointer-events:none}
+.links .row{animation:left .7s 2.5s cubic-bezier(.2,1.4,.4,1) both}
+.links .row:nth-child(even){animation-name:right}
+.links .row:nth-child(2){animation-delay:2.65s}.links .row:nth-child(3){animation-delay:2.8s}.links .row:nth-child(4){animation-delay:2.95s}
+.ico{animation:beat 2s ease-in-out infinite}
+.tag li{animation:beat 3s ease-in-out infinite}.tag li:nth-child(2){animation-delay:.4s}.tag li:nth-child(3){animation-delay:.8s}
+h1{animation:beat 4s ease-in-out infinite}
+h1.gl{animation:gl .35s steps(2)}
+@keyframes ember{from{transform:translate(0,0) scale(1);opacity:0}10%{opacity:1}to{transform:translate(var(--x),-105vh) scale(.3);opacity:0}}
+@keyframes slash{0%,80%{transform:translateX(-100%) rotate(-18deg);opacity:0}84%{opacity:1}94%,100%{transform:translateX(200%) rotate(-18deg);opacity:0}}
+@keyframes wave{0%{transform:translate(-50%,-50%) scale(.6);opacity:.9}100%{transform:translate(-50%,-50%) scale(2.4);opacity:0}}
+@keyframes flash{0%,95%,100%{opacity:0}96%{opacity:.5}97%{opacity:0}98%{opacity:.3}}
+@keyframes left{from{transform:translateX(-110%);opacity:0}}
+@keyframes right{from{transform:translateX(110%);opacity:0}}
+@keyframes beat{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#sparks,#slash,.wave,.flash{display:none}}
 </style>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div><div class="big" aria-hidden="true">ルト</div>
 <div id="intro" aria-hidden="true"><div></div><b>GoodManルト</b></div>
+<div id="sparks" aria-hidden="true"><i style="left:43%;--d:8.8s;--w:-3.6s;--x:-44px"></i><i style="left:11%;--d:8.3s;--w:-0.8s;--x:24px"></i><i style="left:9%;--d:8.6s;--w:-1.9s;--x:-39px"></i><i style="left:57%;--d:6.7s;--w:-2.2s;--x:20px"></i><i style="left:56%;--d:5.2s;--w:-5.1s;--x:-22px"></i><i style="left:82%;--d:7.5s;--w:-8.5s;--x:23px"></i><i style="left:76%;--d:6.6s;--w:-8.8s;--x:-45px"></i><i style="left:73%;--d:8.4s;--w:-2.6s;--x:-32px"></i><i style="left:71%;--d:5.5s;--w:-2.8s;--x:37px"></i><i style="left:25%;--d:5.4s;--w:-5.1s;--x:-26px"></i><i style="left:49%;--d:5.4s;--w:-6.4s;--x:22px"></i><i style="left:9%;--d:7.5s;--w:-4.5s;--x:18px"></i><i style="left:56%;--d:8.1s;--w:-4.2s;--x:8px"></i><i style="left:48%;--d:6.2s;--w:-7.1s;--x:39px"></i><i style="left:33%;--d:5.3s;--w:-2.7s;--x:13px"></i><i style="left:45%;--d:7.9s;--w:-2.6s;--x:-41px"></i><i style="left:17%;--d:7.0s;--w:-1.5s;--x:-7px"></i><i style="left:21%;--d:8.7s;--w:-3.8s;--x:35px"></i></div>
+<div id="slash" aria-hidden="true"><i></i><i></i></div>
 <main>
 <header>
-<div class="stage"><div class="frame"><div class="hero"><img src="cat.jpg" width="736" height="736" alt="GoodManルト"><i class="eye red"></i><i class="eye vio"></i><div class="kana" aria-hidden="true">ルト</div><i class="scan"></i><h1>GoodMan<span>ルト</span></h1></div></div></div>
+<div class="stage"><div class="frame"><div class="hero"><img src="cat.jpg" width="736" height="736" alt="GoodManルト"><i class="wave w1"></i><i class="wave w2"></i><i class="flash"></i><i class="eye red"></i><i class="eye vio"></i><div class="kana" aria-hidden="true">ルト</div><i class="scan"></i><h1>GoodMan<span>ルト</span></h1></div></div></div>
 <ul class="tag"><li>Code</li><li>Music</li><li>Discord</li></ul>
 </header>
 <nav class="links">

@@ -89,6 +89,10 @@ nav span,em{color:#ffffffd9}
 .tiles{transition:opacity .2s 2.4s}.gone .tiles{transition:none}
 .full{transition:opacity .5s 2s,filter .5s 2s,transform .5s 2s}
 .gone .full{opacity:0;filter:blur(10px);transform:translateY(-14px);transition:opacity .6s,filter .6s,transform .6s}
+#share{display:block;width:100%;margin-top:20px;padding:15px;border:0;border-radius:18px;cursor:pointer;font:600 14px "Unbounded",sans-serif;color:#fff;background:linear-gradient(90deg,#c4162b,#7d3fff,#c4162b);background-size:200%;animation:slide2 3s linear infinite}
+#share:active{transform:scale(.97)}
+#share:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes slide2{to{background-position:200% 0}}
 </style>
 </head>
 <body>
@@ -112,6 +116,7 @@ nav span,em{color:#ffffffd9}
 <a class="dc" href="https://discord.com/users/1115830280780005428" target="_blank" rel="noopener" style="--i:6"><u></u><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M15 10h.01"/></svg></i><b>Discord</b><span>Add me</span><em>›</em></a>
 <a class="x" href="https://x.com/goodman10i" target="_blank" rel="noopener" style="--i:7"><u></u><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></i><b>X</b><span>goodman10i</span><em>›</em></a>
 </nav>
+<button id="share" type="button">Share GoodManルト</button>
 </main>
 <script>
 (function(){
@@ -158,6 +163,17 @@ g.fillStyle=mix(ms/2200+o.k);g.font="900 "+o.s+"px sans-serif";g.fillText(o.ch,0
 });
 }
 frame(0);
+})();
+</script>
+<script>
+(function(){
+var b=document.getElementById("share"),url="https://goodmanruto.github.io",label=b.textContent;
+function say(t){b.textContent=t;setTimeout(function(){b.textContent=label},2500)}
+function copy(){navigator.clipboard?navigator.clipboard.writeText(url).then(function(){say("Link copied ✓")},function(){say(url)}):say(url)}
+b.onclick=function(){
+if(navigator.share)navigator.share({title:"GoodManルト",url:url}).catch(function(e){if(e.name!=="AbortError")copy()});
+else copy();
+};
 })();
 </script>
 </body>

@@ -83,6 +83,17 @@ nav a:nth-child(2){animation-delay:.06s}nav a:nth-child(3){animation-delay:.12s}
 .qr img{height:100%;max-width:100%;object-fit:contain;image-rendering:pixelated}
 .qr p{margin:0;font:600 15px "Unbounded",sans-serif}
 @media (prefers-reduced-motion:reduce){#ff:after,nav a{animation:none}}
+.app{min-height:540px;min-height:min(540px,100dvh)}
+.stage{min-height:240px}
+#card.ff .top{display:none}
+@media (max-height:740px){
+.app{padding-top:8px;padding-bottom:10px}
+.stage{min-height:200px;margin-bottom:8px}
+nav{gap:7px}nav a{padding:8px 2px 6px;gap:3px}
+#ff{margin-bottom:9px;padding-block:7px}
+#card{height:100%;padding:10px;gap:7px}
+#card.ff #copy,#card.ff #igo{padding:8px}
+}
 </style>
 </head>
 <body>

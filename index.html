@@ -105,12 +105,11 @@ h1{animation:glitch 4s steps(1) infinite}
 h1{white-space:nowrap;font-size:17px}
 .acts{gap:7px}
 #mode{flex:none;width:34px;height:34px;border:2px solid #0a0a0a;border-radius:50%;background:#fff;color:#0a0a0a;font-size:17px;line-height:1;cursor:pointer;box-shadow:3px 3px 0 #0a0a0a}
-/* dark mode: invert the page, then invert the pictures back so they stay true */
+/* dark mode: invert the page (the drawing turns white); only the QR code is inverted back */
 html.dark{color-scheme:dark}
 html.dark body{background:#000}
 html.dark .app,html.dark #bg{filter:invert(1)}
-html.dark .app img{filter:invert(1);background:#fff}
-html.dark .stage>img{border-radius:50%;padding:9%;box-shadow:0 0 45px #ffffff66}
+html.dark .qr img{filter:invert(1)}
 html.dark .ink{background:#fff}
 html.dark .ink.ring{background:none;border-color:#fff}
 </style>

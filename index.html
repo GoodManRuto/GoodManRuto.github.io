@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2UfUlQvkZlOruMYx7qSidkXUhwk9/PYWQJLf+nU09jM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JsRtZBSDU8ywdljdGq3WsT42IQUhbAx47Mzv5MMTB9w='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GoodManルト</title>
@@ -94,6 +94,11 @@ nav{gap:7px}nav a{padding:8px 2px 6px;gap:3px}
 #card{height:100%;padding:10px;gap:7px}
 #card.ff #copy,#card.ff #igo{padding:8px}
 }
+.ink{position:fixed;z-index:9;border-radius:50%;background:#000;pointer-events:none}
+.ink.ring{background:none;border:3px solid #000}
+h1{animation:glitch 4s steps(1) infinite}
+@keyframes glitch{0%,91%,100%{text-shadow:none;transform:none}92%{text-shadow:3px 0 #000;transform:translateX(-3px) skewX(12deg)}94%{text-shadow:-3px 0 #999;transform:translateX(3px)}96%{text-shadow:2px 2px #bbb;transform:skewX(-10deg)}}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
 </style>
 </head>
 <body>
@@ -160,6 +165,17 @@ navigator.clipboard.writeText(UID).then(function(){copyb.textContent="Copied ✓
 function reset(){card.classList.remove("ff");sel=null;links.forEach(function(e){e.classList.remove("on")});card.classList.remove("open");warp=1;morph(null)}
 $("#close").onclick=reset;
 links.forEach(function(a){a.addEventListener("click",function(ev){if(sel!==a){ev.preventDefault();pick(a)}})});
+
+/* ink splash on every tap */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&document.body.animate){
+var dot=function(x,y,size,cls,frames,ms){var e=document.createElement("i");e.className="ink"+cls;e.style.cssText="left:"+(x-size/2)+"px;top:"+(y-size/2)+"px;width:"+size+"px;height:"+size+"px";document.body.appendChild(e);e.animate(frames,{duration:ms,easing:"cubic-bezier(.15,.7,.3,1)",fill:"forwards"}).onfinish=function(){e.remove()}};
+addEventListener("pointerdown",function(ev){
+var x=ev.clientX,y=ev.clientY;
+dot(x,y,44," ring",[{transform:"scale(.2)",opacity:1},{transform:"scale(2.6)",opacity:0}],450);
+for(var i=0;i<14;i++){var a=i/14*6.283+Math.random()*.4,r=40+Math.random()*60;
+dot(x,y,4+Math.random()*10,"",[{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+Math.cos(a)*r+"px,"+Math.sin(a)*r+"px) scale(0)",opacity:.6}],420+Math.random()*250)}
+},{passive:true});
+}
 
 /* background */
 (function(){

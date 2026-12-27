@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JsRtZBSDU8ywdljdGq3WsT42IQUhbAx47Mzv5MMTB9w='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c8Qw+7BVOywRAQVmFi2PeOrWVsvzhDueTC0hUE4whpA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GoodManルト</title>
@@ -103,12 +103,22 @@ h1{animation:glitch 4s steps(1) infinite}
 #save{display:flex;align-items:center;padding:7px 14px;border:2px solid #0a0a0a;border-radius:99px;background:#0a0a0a;color:#fff;font:600 12px "Space Grotesk",sans-serif;text-decoration:none;box-shadow:3px 3px 0 #999;white-space:nowrap}
 #share{white-space:nowrap}
 h1{white-space:nowrap;font-size:17px}
+.acts{gap:7px}
+#mode{flex:none;width:34px;height:34px;border:2px solid #0a0a0a;border-radius:50%;background:#fff;color:#0a0a0a;font-size:17px;line-height:1;cursor:pointer;box-shadow:3px 3px 0 #0a0a0a}
+/* dark mode: invert the page, then invert the pictures back so they stay true */
+html.dark{color-scheme:dark}
+html.dark body{background:#000}
+html.dark .app,html.dark #bg{filter:invert(1)}
+html.dark .app img{filter:invert(1);background:#fff}
+html.dark .stage>img{border-radius:50%;padding:9%;box-shadow:0 0 45px #ffffff66}
+html.dark .ink{background:#fff}
+html.dark .ink.ring{background:none;border-color:#fff}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="app">
-<header><h1>GoodMan<span>ルト</span></h1><div class="acts"><a id="save" href="goodman.vcf" download="GoodMan.vcf"aria-label="Save contact">＋ Save</a><button id="share" type="button">Share</button></div></header>
+<header><h1>GoodMan<span>ルト</span></h1><div class="acts"><button id="mode" type="button" aria-label="Dark mode" aria-pressed="false">☾</button><a id="save" href="goodman.vcf" download="GoodMan.vcf"aria-label="Save contact">＋ Save</a><button id="share" type="button">Share</button></div></header>
 <div class="stage"><img src="photo.jpg" alt="GoodManルト"><canvas aria-label="GoodManルト"></canvas>
 <section id="card" aria-live="polite">
 <button id="close" type="button" aria-label="Close">×</button>
@@ -132,6 +142,10 @@ h1{white-space:nowrap;font-size:17px}
 <script>
 (function(){
 var $=function(q){return document.querySelector(q)};
+var mode=$("#mode"),theme=$('meta[name="theme-color"]');
+function night(on){document.documentElement.classList.toggle("dark",on);mode.textContent=on?"☀":"☾";mode.setAttribute("aria-pressed",on);theme.content=on?"#000000":"#ffffff"}
+try{night(localStorage.getItem("dark")==="1")}catch(e){}
+mode.onclick=function(){var on=!document.documentElement.classList.contains("dark");night(on);try{localStorage.setItem("dark",on?"1":"0")}catch(e){}};
 var URL_="https://goodmanruto.github.io",share=$("#share");
 share.onclick=function(){
 function copy(){navigator.clipboard&&navigator.clipboard.writeText(URL_).then(function(){share.textContent="Copied ✓";setTimeout(function(){share.textContent="Share"},2000)},function(){})}

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c8Qw+7BVOywRAQVmFi2PeOrWVsvzhDueTC0hUE4whpA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-whNGPv3kLt0ebJvr0kgqC5iFo2kzBw5ZiGXrbtlRI6k='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GoodManルト</title>
@@ -112,6 +112,9 @@ html.dark .app,html.dark #bg{filter:invert(1)}
 html.dark .qr img{filter:invert(1)}
 html.dark .ink{background:#fff}
 html.dark .ink.ring{background:none;border-color:#fff}
+#cover{display:block;flex:none;width:100%;height:auto;aspect-ratio:5/2;border:2px solid #0a0a0a;border-radius:10px;background:#fff}
+#card.ff #cover{display:none}
+#close{z-index:2}
 </style>
 </head>
 <body>
@@ -121,6 +124,7 @@ html.dark .ink.ring{background:none;border-color:#fff}
 <div class="stage"><img src="photo.jpg" alt="GoodManルト"><canvas aria-label="GoodManルト"></canvas>
 <section id="card" aria-live="polite">
 <button id="close" type="button" aria-label="Close">×</button>
+<img id="cover" alt="GoodManルト" width="640" height="256">
 <div class="top"><img src="photo.jpg" alt=""><div><strong id="iname"></strong><span id="iuser"></span></div></div>
 <div id="body" aria-hidden="true"></div>
 <button id="copy" type="button">Copy ID</button>
@@ -164,6 +168,7 @@ card.classList.remove("ff");body.setAttribute("aria-hidden","true");
 sel=a;links.forEach(function(e){e.classList.toggle("on",e===a)});
 var name=a.querySelector("b").textContent,key=a.className.split(" ")[0],c="#0a0a0a";
 $("#iname").textContent=name;igo.textContent="Open ↗";iuser.textContent=a.dataset.u;igo.href=a.href;fill(key);
+if(!$("#cover").getAttribute("src"))$("#cover").src="banner.gif";
 card.classList.add("open");warp=1;
 morph(name,c);
 }
